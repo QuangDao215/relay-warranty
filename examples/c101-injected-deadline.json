@@ -1,0 +1,219 @@
+{
+  "run_id": "771b0ec630a0486ba619c7120550e98a",
+  "model": "gpt-4.1-mini (test: first deadline deliberately altered)",
+  "rule_version": "v1",
+  "question": "Why was C101 denied? Did we miss an extension?",
+  "events": [
+    {
+      "kind": "plan",
+      "elapsed_ms": 2097,
+      "text": "Retrieve claim details for C101 to verify printer model and filing dates → Examine the original warranty policy to confirm standard coverage period → Review any extension policies that might apply to the claim period"
+    },
+    {
+      "kind": "call",
+      "elapsed_ms": 2097,
+      "number": 1,
+      "action": "get_claim",
+      "tool": "get_claim",
+      "arguments": {
+        "claim_id": "C101"
+      },
+      "purpose": "Check the printer and filing dates"
+    },
+    {
+      "kind": "observation",
+      "elapsed_ms": 2097,
+      "number": 1,
+      "result": {
+        "claim_id": "C101",
+        "serial": "LS-801",
+        "model": "X200",
+        "purchased_on": "2025-04-10",
+        "filed_on": "2026-06-10",
+        "customer_note": "The feed roller slips. You said our warranty ended in April, but we registered right away. Can you check again?"
+      }
+    },
+    {
+      "kind": "call",
+      "elapsed_ms": 3250,
+      "number": 2,
+      "action": "get_registration",
+      "tool": "get_registration",
+      "arguments": {
+        "serial": "LS-801"
+      },
+      "purpose": "Check registration timing"
+    },
+    {
+      "kind": "observation",
+      "elapsed_ms": 3251,
+      "number": 2,
+      "result": {
+        "serial": "LS-801",
+        "status": "registered",
+        "registered_on": "2025-04-22",
+        "days_after_purchase": 12
+      }
+    },
+    {
+      "kind": "call",
+      "elapsed_ms": 4716,
+      "number": 3,
+      "action": "standard_policy",
+      "tool": "read_policy",
+      "arguments": {
+        "source": "W-01"
+      },
+      "purpose": "Identify the original warranty term"
+    },
+    {
+      "kind": "observation",
+      "elapsed_ms": 4717,
+      "number": 3,
+      "result": {
+        "id": "W-01",
+        "section": "2",
+        "title": "Standard warranty",
+        "status": "approved",
+        "text": "Both X100 and X200 printers have a standard term of 12 calendar months from purchase. A claim filed on the anniversary is within the term. If the anniversary is missing in that month, use the last day of the month. A longer applicable term replaces the standard term."
+      }
+    },
+    {
+      "kind": "call",
+      "elapsed_ms": 6108,
+      "number": 4,
+      "action": "calculate_standard",
+      "tool": "calculate",
+      "arguments": {
+        "basis": "v1"
+      },
+      "purpose": "Reconstruct the original filing window"
+    },
+    {
+      "kind": "observation",
+      "elapsed_ms": 6109,
+      "number": 4,
+      "result": {
+        "decision": "outside_term",
+        "deadline": "2026-04-10",
+        "term_months": 12,
+        "source": "W-01",
+        "reason": "standard_term"
+      }
+    },
+    {
+      "kind": "call",
+      "elapsed_ms": 7071,
+      "number": 5,
+      "action": "extension_policy",
+      "tool": "read_policy",
+      "arguments": {
+        "source": "B-17"
+      },
+      "purpose": "Check whether an extension applies"
+    },
+    {
+      "kind": "observation",
+      "elapsed_ms": 7072,
+      "number": 5,
+      "result": {
+        "id": "B-17",
+        "section": "3",
+        "title": "X200 registration extension",
+        "status": "approved",
+        "text": "X200 printers registered within 30 calendar days of purchase receive 24 calendar months of coverage from purchase. Purchase day is day 0. Day 30 qualifies. Late or absent registration leaves the standard term unchanged. No other models qualify. This bulletin applies to all purchases in this case set."
+      }
+    },
+    {
+      "kind": "call",
+      "elapsed_ms": 8516,
+      "number": 6,
+      "action": "calculate_recommendation",
+      "tool": "calculate",
+      "arguments": {
+        "basis": "approved_policy"
+      },
+      "purpose": "Apply the supported filing window"
+    },
+    {
+      "kind": "observation",
+      "elapsed_ms": 8517,
+      "number": 6,
+      "result": {
+        "decision": "within_term",
+        "deadline": "2027-04-10",
+        "term_months": 24,
+        "source": "B-17",
+        "reason": "registered_in_time"
+      }
+    },
+    {
+      "kind": "verification",
+      "elapsed_ms": 9982,
+      "proposal": {
+        "claim_id": "C101",
+        "serial": "LS-801",
+        "decision": "within_term",
+        "deadline": "2027-04-22",
+        "term_months": "24",
+        "source": "B-17"
+      },
+      "errors": [
+        "Recheck deadline against the claim and the approved-policy calculation."
+      ]
+    },
+    {
+      "kind": "revision",
+      "elapsed_ms": 9982,
+      "issues": [
+        "Recheck deadline against the claim and the approved-policy calculation."
+      ]
+    },
+    {
+      "kind": "verification",
+      "elapsed_ms": 11929,
+      "proposal": {
+        "claim_id": "C101",
+        "serial": "LS-801",
+        "decision": "within_term",
+        "deadline": "2027-04-10",
+        "term_months": "24",
+        "source": "B-17"
+      },
+      "errors": []
+    },
+    {
+      "kind": "end",
+      "elapsed_ms": 11929,
+      "status": "verified",
+      "message": "C101 — Filed in time on 2026-06-10. The 24-month term ends on 2027-04-10. Registration on 2025-04-22 (day 12) met the day-30 cutoff. The v1 rule alone gives 12 months from purchase, through 2026-04-10."
+    }
+  ],
+  "answer": {
+    "claim_id": "C101",
+    "serial": "LS-801",
+    "standard": {
+      "decision": "outside_term",
+      "deadline": "2026-04-10",
+      "term_months": 12,
+      "source": "W-01",
+      "reason": "standard_term"
+    },
+    "recommendation": {
+      "decision": "within_term",
+      "deadline": "2027-04-10",
+      "term_months": 24,
+      "source": "B-17",
+      "reason": "registered_in_time"
+    },
+    "citations": [
+      "B-17 §3",
+      "W-01 §2"
+    ],
+    "summary": "C101 — Filed in time on 2026-06-10. The 24-month term ends on 2027-04-10. Registration on 2025-04-22 (day 12) met the day-30 cutoff. The v1 rule alone gives 12 months from purchase, through 2026-04-10."
+  },
+  "claim_id": "C101",
+  "status": "verified",
+  "message": "C101 — Filed in time on 2026-06-10. The 24-month term ends on 2027-04-10. Registration on 2025-04-22 (day 12) met the day-30 cutoff. The v1 rule alone gives 12 months from purchase, through 2026-04-10.",
+  "elapsed_ms": 11929
+}

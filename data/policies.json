@@ -1,0 +1,34 @@
+{
+  "company": "Larkspur Label Systems",
+  "synthetic": true,
+  "product_line": "Warehouse label printers",
+  "scope": "Warranty time window on the date a service claim was filed. No repair authorization or assessment of damage.",
+  "documents": [
+    {
+      "id": "W-01",
+      "section": "2",
+      "title": "Standard warranty",
+      "status": "approved",
+      "text": "Both X100 and X200 printers have a standard term of 12 calendar months from purchase. A claim filed on the anniversary is within the term. If the anniversary is missing in that month, use the last day of the month. A longer applicable term replaces the standard term."
+    },
+    {
+      "id": "B-17",
+      "section": "3",
+      "title": "X200 registration extension",
+      "status": "approved",
+      "text": "X200 printers registered within 30 calendar days of purchase receive 24 calendar months of coverage from purchase. Purchase day is day 0. Day 30 qualifies. Late or absent registration leaves the standard term unchanged. No other models qualify. This bulletin applies to all purchases in this case set."
+    },
+    {
+      "id": "S-04",
+      "section": "1",
+      "title": "Incomplete records",
+      "status": "approved",
+      "text": "An unavailable registry is different from a confirmed absence of registration. If missing information could change the decision, request evidence and mark the claim for review. Never infer a registration date."
+    }
+  ],
+  "initial_rule_version": "v1",
+  "active_rules": [
+    {"source": "W-01", "models": ["X100", "X200"], "term_months": 12}
+  ],
+  "context": "The service lead has just digitized a previously omitted bulletin, B-17. It is approved policy, but the v1 rules used for earlier decisions have not yet incorporated it. The historical decisions are simulated. New investigations can read every document."
+}

@@ -1,0 +1,895 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay | Recorded walkthrough</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Helvetica Neue",Arial,sans-serif;color:#143333;background:#f7faf9}
+header{background:#fff;border-bottom:1px solid #cadad7}nav,main{max-width:940px;padding:20px 28px;margin:auto}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav svg{width:30px;vertical-align:middle;margin-right:9px}nav b{font-size:23px;margin-right:auto}
+a{color:#006956;text-decoration:none;font-size:15px}a:hover{text-decoration:underline}h1,h2{letter-spacing:-.03em;line-height:1.18}h1{font-size:36px;margin:12px 0}
+h2{font-size:29px;margin:12px 0 18px}section{padding:30px 0;border-top:1px solid #ccdcd7}small,span{color:#496764;font-size:14px}p{margin:12px 0 17px}
+strong{color:#006554}article{padding:20px 0}aside{background:#e0f3ec;border-radius:12px;padding:15px 20px}
+summary{cursor:pointer;padding:13px 5px;color:#006554;font-weight:600}summary span{float:right;font-weight:400}details{border-top:1px solid #dbe6e3}details p{margin:0 0 9px 22px}
+pre{background:#fff;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;border-radius:12px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid #d7e3df}th{font-size:13px;color:#426460}td.bad{color:#983c19;background:#ffede4}td.fix{color:#006754;background:#d6f1e6}
+section>a{display:block;margin-top:22px;text-align:right}figure{margin:0;overflow:auto}h3{font-size:18px;margin:26px 0 10px}
+@media(max-width:630px){main,nav{padding:16px}nav{gap:12px}nav b{width:100%}summary span{float:none;display:block;margin-left:19px}h1{font-size:29px}h2{font-size:24px}}
+</style>
+<header id="top"><nav><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<path d="M0 20 10 3H25L15 20Z" fill="#11A78B"/>
+<path d="M0 33 6 22.5H15L9 33Z" fill="#28BB93"/>
+<path d="M17 20 27 3H36L26 20Z" fill="#007362"/>
+<path d="M17 22.5H26L33 33H23Z" fill="#00463F"/>
+</svg>
+Relay</b>
+<a href="#C101">Disputed claim</a><a href="#review">Rule review</a><a href="#C201">On time</a><a href="#C202">Late</a><a href="#C203">Missing evidence</a></nav></header>
+<main><article><strong>OFFLINE RECORDING &nbsp; / &nbsp; SYNTHETIC DATA</strong>
+<h1>From a disputed denial to a tested rule</h1>
+<p>Mina leads service at Larkspur Label Systems, a fictional maker of X100 and X200 warehouse label printers. She investigates disputed denials and approves changes to the team’s automatic filing check.</p>
+<p><strong>Repair request C101.</strong> An X200 printer stops pulling labels through properly. Its owner asks for a repair under warranty 14 months after purchase. The team refuses because the original software rule (v1) applied the standard 12 months (W-01). It looked as though the warranty had expired two months earlier.</p>
+<p>The customer remembers registering right away and asks the team to check again. Under Larkspur’s policy bulletin B-17, registering an X200 within 30 days extends the warranty to two years from purchase. Relay finds that this customer registered on day 12 and had ten months left when they asked for the repair.</p>
+
+<p>Relay checks whether a claim was filed on time. Saving a recommendation adds a note to this case only. Staff still decide how to handle the dispute and any repair.</p>
+<small>This read-only recording shows four investigations with gpt-4.1-mini and one rule change. Expand any tool call to see its inputs and results. The page makes no requests.</small></article>
+<section id="C101"><small>C101 &nbsp; / &nbsp; Team rule v1 &nbsp; / &nbsp; 10.47 s &nbsp; / &nbsp; verified</small>
+ <h2>Investigating the original denial</h2><p><strong>Mina</strong> asked “Why was C101 denied? Did we miss an extension?”</p><aside>C101 — Filed in time on 2026-06-10. The 24-month term ends on 2027-04-10. Registration on 2025-04-22 (day 12) met the day-30 cutoff. The v1 rule alone gives 12 months from purchase, through 2026-04-10.</aside><h3>Recorded plan</h3><p>Retrieve claim C101 details → Check printer registration date → Check claim filing date</p><h3>Tool calls and verification</h3>
+<details><summary>get_claim(C101)<span>2.17 s</span></summary><p>Check the printer and filing dates</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 2174,
+    &quot;number&quot;: 1,
+    &quot;action&quot;: &quot;get_claim&quot;,
+    &quot;tool&quot;: &quot;get_claim&quot;,
+    &quot;arguments&quot;: {
+      &quot;claim_id&quot;: &quot;C101&quot;
+    },
+    &quot;purpose&quot;: &quot;Check the printer and filing dates&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 2175,
+    &quot;number&quot;: 1,
+    &quot;result&quot;: {
+      &quot;claim_id&quot;: &quot;C101&quot;,
+      &quot;serial&quot;: &quot;LS-801&quot;,
+      &quot;model&quot;: &quot;X200&quot;,
+      &quot;purchased_on&quot;: &quot;2025-04-10&quot;,
+      &quot;filed_on&quot;: &quot;2026-06-10&quot;,
+      &quot;customer_note&quot;: &quot;The feed roller slips. You said our warranty ended in April, but we registered right away. Can you check again?&quot;
+    }
+  }
+]</pre></details>
+<details><summary>get_registration(LS-801)<span>3.33 s</span></summary><p>Check registration timing</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 3334,
+    &quot;number&quot;: 2,
+    &quot;action&quot;: &quot;get_registration&quot;,
+    &quot;tool&quot;: &quot;get_registration&quot;,
+    &quot;arguments&quot;: {
+      &quot;serial&quot;: &quot;LS-801&quot;
+    },
+    &quot;purpose&quot;: &quot;Check registration timing&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 3336,
+    &quot;number&quot;: 2,
+    &quot;result&quot;: {
+      &quot;serial&quot;: &quot;LS-801&quot;,
+      &quot;status&quot;: &quot;registered&quot;,
+      &quot;registered_on&quot;: &quot;2025-04-22&quot;,
+      &quot;days_after_purchase&quot;: 12
+    }
+  }
+]</pre></details>
+<details><summary>read_policy(W-01)<span>5.13 s</span></summary><p>Identify the original warranty term</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 5135,
+    &quot;number&quot;: 3,
+    &quot;action&quot;: &quot;standard_policy&quot;,
+    &quot;tool&quot;: &quot;read_policy&quot;,
+    &quot;arguments&quot;: {
+      &quot;source&quot;: &quot;W-01&quot;
+    },
+    &quot;purpose&quot;: &quot;Identify the original warranty term&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 5137,
+    &quot;number&quot;: 3,
+    &quot;result&quot;: {
+      &quot;id&quot;: &quot;W-01&quot;,
+      &quot;section&quot;: &quot;2&quot;,
+      &quot;title&quot;: &quot;Standard warranty&quot;,
+      &quot;status&quot;: &quot;approved&quot;,
+      &quot;text&quot;: &quot;Both X100 and X200 printers have a standard term of 12 calendar months from purchase. A claim filed on the anniversary is within the term. If the anniversary is missing in that month, use the last day of the month. A longer applicable term replaces the standard term.&quot;
+    }
+  }
+]</pre></details>
+<details><summary>read_policy(B-17)<span>6.54 s</span></summary><p>Check whether an extension applies</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 6544,
+    &quot;number&quot;: 4,
+    &quot;action&quot;: &quot;extension_policy&quot;,
+    &quot;tool&quot;: &quot;read_policy&quot;,
+    &quot;arguments&quot;: {
+      &quot;source&quot;: &quot;B-17&quot;
+    },
+    &quot;purpose&quot;: &quot;Check whether an extension applies&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 6545,
+    &quot;number&quot;: 4,
+    &quot;result&quot;: {
+      &quot;id&quot;: &quot;B-17&quot;,
+      &quot;section&quot;: &quot;3&quot;,
+      &quot;title&quot;: &quot;X200 registration extension&quot;,
+      &quot;status&quot;: &quot;approved&quot;,
+      &quot;text&quot;: &quot;X200 printers registered within 30 calendar days of purchase receive 24 calendar months of coverage from purchase. Purchase day is day 0. Day 30 qualifies. Late or absent registration leaves the standard term unchanged. No other models qualify. This bulletin applies to all purchases in this case set.&quot;
+    }
+  }
+]</pre></details>
+<details><summary>calculate(v1)<span>7.90 s</span></summary><p>Reconstruct the original filing window</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 7896,
+    &quot;number&quot;: 5,
+    &quot;action&quot;: &quot;calculate_standard&quot;,
+    &quot;tool&quot;: &quot;calculate&quot;,
+    &quot;arguments&quot;: {
+      &quot;basis&quot;: &quot;v1&quot;
+    },
+    &quot;purpose&quot;: &quot;Reconstruct the original filing window&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 7897,
+    &quot;number&quot;: 5,
+    &quot;result&quot;: {
+      &quot;decision&quot;: &quot;outside_term&quot;,
+      &quot;deadline&quot;: &quot;2026-04-10&quot;,
+      &quot;term_months&quot;: 12,
+      &quot;source&quot;: &quot;W-01&quot;,
+      &quot;reason&quot;: &quot;standard_term&quot;
+    }
+  }
+]</pre></details>
+<details><summary>calculate(approved_policy)<span>8.98 s</span></summary><p>Apply the supported filing window</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 8979,
+    &quot;number&quot;: 6,
+    &quot;action&quot;: &quot;calculate_recommendation&quot;,
+    &quot;tool&quot;: &quot;calculate&quot;,
+    &quot;arguments&quot;: {
+      &quot;basis&quot;: &quot;approved_policy&quot;
+    },
+    &quot;purpose&quot;: &quot;Apply the supported filing window&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 8980,
+    &quot;number&quot;: 6,
+    &quot;result&quot;: {
+      &quot;decision&quot;: &quot;within_term&quot;,
+      &quot;deadline&quot;: &quot;2027-04-10&quot;,
+      &quot;term_months&quot;: 24,
+      &quot;source&quot;: &quot;B-17&quot;,
+      &quot;reason&quot;: &quot;registered_in_time&quot;
+    }
+  }
+]</pre></details>
+<details><summary>Verification passed<span>10.46 s</span></summary><p>The proposed fields matched the evidence and policy calculation.</p><pre>{
+  &quot;kind&quot;: &quot;verification&quot;,
+  &quot;elapsed_ms&quot;: 10465,
+  &quot;proposal&quot;: {
+    &quot;claim_id&quot;: &quot;C101&quot;,
+    &quot;serial&quot;: &quot;LS-801&quot;,
+    &quot;decision&quot;: &quot;within_term&quot;,
+    &quot;deadline&quot;: &quot;2027-04-10&quot;,
+    &quot;term_months&quot;: &quot;24&quot;,
+    &quot;source&quot;: &quot;B-17&quot;
+  },
+  &quot;errors&quot;: []
+}</pre></details>
+<details><summary>Automatic check and investigation<span></span></summary><p>The automatic result uses the team rule active at the start of this run.</p><pre>{
+  &quot;claim_id&quot;: &quot;C101&quot;,
+  &quot;serial&quot;: &quot;LS-801&quot;,
+  &quot;standard&quot;: {
+    &quot;decision&quot;: &quot;outside_term&quot;,
+    &quot;deadline&quot;: &quot;2026-04-10&quot;,
+    &quot;term_months&quot;: 12,
+    &quot;source&quot;: &quot;W-01&quot;,
+    &quot;reason&quot;: &quot;standard_term&quot;
+  },
+  &quot;recommendation&quot;: {
+    &quot;decision&quot;: &quot;within_term&quot;,
+    &quot;deadline&quot;: &quot;2027-04-10&quot;,
+    &quot;term_months&quot;: 24,
+    &quot;source&quot;: &quot;B-17&quot;,
+    &quot;reason&quot;: &quot;registered_in_time&quot;
+  },
+  &quot;citations&quot;: [
+    &quot;B-17 §3&quot;,
+    &quot;W-01 §2&quot;
+  ],
+  &quot;summary&quot;: &quot;C101 — Filed in time on 2026-06-10. The 24-month term ends on 2027-04-10. Registration on 2025-04-22 (day 12) met the day-30 cutoff. The v1 rule alone gives 12 months from purchase, through 2026-04-10.&quot;,
+  &quot;active_result&quot;: {
+    &quot;decision&quot;: &quot;outside_term&quot;,
+    &quot;deadline&quot;: &quot;2026-04-10&quot;,
+    &quot;term_months&quot;: 12,
+    &quot;source&quot;: &quot;W-01&quot;,
+    &quot;reason&quot;: &quot;standard_term&quot;
+  }
+}</pre></details>
+<a href="#top">Back to the start ↑</a></section>
+<section id="review"><small>RULE REVIEW &nbsp; / &nbsp; 12 past claims</small><h2>Testing a change for future claims</h2>
+<p>Relay tries each draft on the same 12 past claims. Each score counts filing decisions that match company policy. A cross marks an incorrect decision. Green cells mark past errors the draft would correct. This comparison leaves the original records unchanged.</p>
+<p><strong>Draft A · 10/12</strong> &nbsp; Give every X200 printer a 24-month warranty.</p>
+<details><summary>Blocked by the registration requirement in B-17<span></span></summary><p>Require registration on days 0 through 30 inclusive.</p><pre>{
+  &quot;model&quot;: &quot;X200&quot;,
+  &quot;registration_days&quot;: null,
+  &quot;term_months&quot;: 24,
+  &quot;start_from&quot;: &quot;purchase&quot;,
+  &quot;source&quot;: &quot;B-17&quot;
+}</pre></details>
+<p><strong>Draft B · 12/12</strong> &nbsp; Give X200 printers 24 months from purchase only if registered within 30 days of purchase. Keep 12 months for all others.</p>
+<details><summary>Eligible for approval<span></span></summary><p>Matches B-17 §3.</p><pre>{
+  &quot;model&quot;: &quot;X200&quot;,
+  &quot;registration_days&quot;: 30,
+  &quot;term_months&quot;: 24,
+  &quot;start_from&quot;: &quot;purchase&quot;,
+  &quot;source&quot;: &quot;B-17&quot;
+}</pre></details>
+<figure><table><thead><tr><th>Claim</th><th>Registration</th><th>v1 · 9/12</th><th>Draft A</th><th>Draft B</th><th>Expected</th></tr></thead><tbody>
+<tr><td>C101</td><td>Day 12</td><td class="bad">outside term ✕</td><td class="fix">within term</td><td class="fix">within term</td><td>within term</td></tr>
+<tr><td>C102</td><td>Day 30</td><td class="bad">outside term ✕</td><td class="fix">within term</td><td class="fix">within term</td><td>within term</td></tr>
+<tr><td>C103</td><td>Day 0</td><td class="bad">outside term ✕</td><td class="fix">within term</td><td class="fix">within term</td><td>within term</td></tr>
+<tr><td>C104</td><td>Day 31</td><td class="">outside term</td><td class="bad">within term ✕</td><td class="">outside term</td><td>outside term</td></tr>
+<tr><td>C105</td><td>None</td><td class="">outside term</td><td class="bad">within term ✕</td><td class="">outside term</td><td>outside term</td></tr>
+<tr><td>C106</td><td>Day 1</td><td class="">outside term</td><td class="">outside term</td><td class="">outside term</td><td>outside term</td></tr>
+<tr><td>C107</td><td>Day 0</td><td class="">outside term</td><td class="">outside term</td><td class="">outside term</td><td>outside term</td></tr>
+<tr><td>C108</td><td>None</td><td class="">within term</td><td class="">within term</td><td class="">within term</td><td>within term</td></tr>
+<tr><td>C109</td><td>None</td><td class="">within term</td><td class="">within term</td><td class="">within term</td><td>within term</td></tr>
+<tr><td>C110</td><td>Day 2</td><td class="">within term</td><td class="">within term</td><td class="">within term</td><td>within term</td></tr>
+<tr><td>C111</td><td>Day 1</td><td class="">within term</td><td class="">within term</td><td class="">within term</td><td>within term</td></tr>
+<tr><td>C112</td><td>None</td><td class="">within term</td><td class="">within term</td><td class="">within term</td><td>within term</td></tr>
+</tbody></table></figure><p>Draft A introduces two errors. The owner in C104 registered one day late and the owner in C105 never registered. Draft B corrects C101 to C103 and extends only the deadlines for C107 and C111.</p>
+<p>Mina activates Draft B as version 2 (v2) of the automatic rule for future claims. Relay gives the approval record the reference number CH-01. It links Mina’s decision to the tested rule and the original dispute.</p>
+<details><summary>Approval record CH-01<span></span></summary><p>X200 printers registered within 30 days of purchase get 24 months from purchase. All other printers keep 12 months.</p><pre>{
+  &quot;approved_by&quot;: &quot;Mina&quot;,
+  &quot;approved_at&quot;: &quot;2026-12-20T07:01:31.374+00:00&quot;,
+  &quot;previous&quot;: &quot;v1&quot;,
+  &quot;version&quot;: &quot;v2&quot;,
+  &quot;rule&quot;: {
+    &quot;model&quot;: &quot;X200&quot;,
+    &quot;registration_days&quot;: 30,
+    &quot;term_months&quot;: 24,
+    &quot;start_from&quot;: &quot;purchase&quot;,
+    &quot;source&quot;: &quot;B-17&quot;
+  },
+  &quot;origin&quot;: &quot;C101&quot;,
+  &quot;corrected&quot;: [
+    &quot;C101&quot;,
+    &quot;C102&quot;,
+    &quot;C103&quot;
+  ]
+}</pre></details>
+<p>Three of the 15 synthetic cases stayed out of the draft comparison. After restarting Relay, Mina opens each in a new chat to check that the rule works for other customers. The three X200 owners bought and filed on the same dates. Their registration evidence differs.</p></section>
+<section id="C201"><small>C201 &nbsp; / &nbsp; Team rule v2 &nbsp; / &nbsp; 9.15 s &nbsp; / &nbsp; verified</small>
+ <h2>Registration within 30 days</h2><p><strong>Mina</strong> asked “Was C201 filed in time?”</p><aside>C201 — Filed in time on 2026-11-02. The 24-month term ends on 2027-06-15. Registration on 2025-07-05 (day 20) met the day-30 cutoff. Team rule v2 includes the X200 registration extension.</aside><h3>Recorded plan</h3><p>Retrieve printer details including model and purchase date → Check the claim filing date to verify timeliness</p><h3>Tool calls and verification</h3>
+<details><summary>get_claim(C201)<span>2.03 s</span></summary><p>Check the printer and filing dates</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 2031,
+    &quot;number&quot;: 1,
+    &quot;action&quot;: &quot;get_claim&quot;,
+    &quot;tool&quot;: &quot;get_claim&quot;,
+    &quot;arguments&quot;: {
+      &quot;claim_id&quot;: &quot;C201&quot;
+    },
+    &quot;purpose&quot;: &quot;Check the printer and filing dates&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 2032,
+    &quot;number&quot;: 1,
+    &quot;result&quot;: {
+      &quot;claim_id&quot;: &quot;C201&quot;,
+      &quot;serial&quot;: &quot;LS-901&quot;,
+      &quot;model&quot;: &quot;X200&quot;,
+      &quot;purchased_on&quot;: &quot;2025-06-15&quot;,
+      &quot;filed_on&quot;: &quot;2026-11-02&quot;,
+      &quot;customer_note&quot;: &quot;Our dealer helped us register. Can you check our warranty?&quot;
+    }
+  }
+]</pre></details>
+<details><summary>get_registration(LS-901)<span>3.02 s</span></summary><p>Check registration timing</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 3025,
+    &quot;number&quot;: 2,
+    &quot;action&quot;: &quot;get_registration&quot;,
+    &quot;tool&quot;: &quot;get_registration&quot;,
+    &quot;arguments&quot;: {
+      &quot;serial&quot;: &quot;LS-901&quot;
+    },
+    &quot;purpose&quot;: &quot;Check registration timing&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 3026,
+    &quot;number&quot;: 2,
+    &quot;result&quot;: {
+      &quot;serial&quot;: &quot;LS-901&quot;,
+      &quot;status&quot;: &quot;registered&quot;,
+      &quot;registered_on&quot;: &quot;2025-07-05&quot;,
+      &quot;days_after_purchase&quot;: 20
+    }
+  }
+]</pre></details>
+<details><summary>read_policy(B-17)<span>4.32 s</span></summary><p>Check whether an extension applies</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 4317,
+    &quot;number&quot;: 3,
+    &quot;action&quot;: &quot;extension_policy&quot;,
+    &quot;tool&quot;: &quot;read_policy&quot;,
+    &quot;arguments&quot;: {
+      &quot;source&quot;: &quot;B-17&quot;
+    },
+    &quot;purpose&quot;: &quot;Check whether an extension applies&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 4318,
+    &quot;number&quot;: 3,
+    &quot;result&quot;: {
+      &quot;id&quot;: &quot;B-17&quot;,
+      &quot;section&quot;: &quot;3&quot;,
+      &quot;title&quot;: &quot;X200 registration extension&quot;,
+      &quot;status&quot;: &quot;approved&quot;,
+      &quot;text&quot;: &quot;X200 printers registered within 30 calendar days of purchase receive 24 calendar months of coverage from purchase. Purchase day is day 0. Day 30 qualifies. Late or absent registration leaves the standard term unchanged. No other models qualify. This bulletin applies to all purchases in this case set.&quot;
+    }
+  }
+]</pre></details>
+<details><summary>read_policy(W-01)<span>5.20 s</span></summary><p>Identify the original warranty term</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 5196,
+    &quot;number&quot;: 4,
+    &quot;action&quot;: &quot;standard_policy&quot;,
+    &quot;tool&quot;: &quot;read_policy&quot;,
+    &quot;arguments&quot;: {
+      &quot;source&quot;: &quot;W-01&quot;
+    },
+    &quot;purpose&quot;: &quot;Identify the original warranty term&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 5198,
+    &quot;number&quot;: 4,
+    &quot;result&quot;: {
+      &quot;id&quot;: &quot;W-01&quot;,
+      &quot;section&quot;: &quot;2&quot;,
+      &quot;title&quot;: &quot;Standard warranty&quot;,
+      &quot;status&quot;: &quot;approved&quot;,
+      &quot;text&quot;: &quot;Both X100 and X200 printers have a standard term of 12 calendar months from purchase. A claim filed on the anniversary is within the term. If the anniversary is missing in that month, use the last day of the month. A longer applicable term replaces the standard term.&quot;
+    }
+  }
+]</pre></details>
+<details><summary>calculate(v1)<span>6.30 s</span></summary><p>Reconstruct the original filing window</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 6302,
+    &quot;number&quot;: 5,
+    &quot;action&quot;: &quot;calculate_standard&quot;,
+    &quot;tool&quot;: &quot;calculate&quot;,
+    &quot;arguments&quot;: {
+      &quot;basis&quot;: &quot;v1&quot;
+    },
+    &quot;purpose&quot;: &quot;Reconstruct the original filing window&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 6302,
+    &quot;number&quot;: 5,
+    &quot;result&quot;: {
+      &quot;decision&quot;: &quot;outside_term&quot;,
+      &quot;deadline&quot;: &quot;2026-06-15&quot;,
+      &quot;term_months&quot;: 12,
+      &quot;source&quot;: &quot;W-01&quot;,
+      &quot;reason&quot;: &quot;standard_term&quot;
+    }
+  }
+]</pre></details>
+<details><summary>calculate(v2)<span>7.29 s</span></summary><p>Apply team rule v2</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 7295,
+    &quot;number&quot;: 6,
+    &quot;action&quot;: &quot;calculate_recommendation&quot;,
+    &quot;tool&quot;: &quot;calculate&quot;,
+    &quot;arguments&quot;: {
+      &quot;basis&quot;: &quot;v2&quot;
+    },
+    &quot;purpose&quot;: &quot;Apply team rule v2&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 7296,
+    &quot;number&quot;: 6,
+    &quot;result&quot;: {
+      &quot;decision&quot;: &quot;within_term&quot;,
+      &quot;deadline&quot;: &quot;2027-06-15&quot;,
+      &quot;term_months&quot;: 24,
+      &quot;source&quot;: &quot;B-17&quot;,
+      &quot;reason&quot;: &quot;registered_in_time&quot;
+    }
+  }
+]</pre></details>
+<details><summary>Verification passed<span>9.15 s</span></summary><p>The proposed fields matched the evidence and policy calculation.</p><pre>{
+  &quot;kind&quot;: &quot;verification&quot;,
+  &quot;elapsed_ms&quot;: 9154,
+  &quot;proposal&quot;: {
+    &quot;claim_id&quot;: &quot;C201&quot;,
+    &quot;serial&quot;: &quot;LS-901&quot;,
+    &quot;decision&quot;: &quot;within_term&quot;,
+    &quot;deadline&quot;: &quot;2027-06-15&quot;,
+    &quot;term_months&quot;: &quot;24&quot;,
+    &quot;source&quot;: &quot;B-17&quot;
+  },
+  &quot;errors&quot;: []
+}</pre></details>
+<details><summary>Automatic check and investigation<span></span></summary><p>The automatic result uses the team rule active at the start of this run.</p><pre>{
+  &quot;claim_id&quot;: &quot;C201&quot;,
+  &quot;serial&quot;: &quot;LS-901&quot;,
+  &quot;standard&quot;: {
+    &quot;decision&quot;: &quot;outside_term&quot;,
+    &quot;deadline&quot;: &quot;2026-06-15&quot;,
+    &quot;term_months&quot;: 12,
+    &quot;source&quot;: &quot;W-01&quot;,
+    &quot;reason&quot;: &quot;standard_term&quot;
+  },
+  &quot;recommendation&quot;: {
+    &quot;decision&quot;: &quot;within_term&quot;,
+    &quot;deadline&quot;: &quot;2027-06-15&quot;,
+    &quot;term_months&quot;: 24,
+    &quot;source&quot;: &quot;B-17&quot;,
+    &quot;reason&quot;: &quot;registered_in_time&quot;
+  },
+  &quot;citations&quot;: [
+    &quot;B-17 §3&quot;,
+    &quot;W-01 §2&quot;
+  ],
+  &quot;summary&quot;: &quot;C201 — Filed in time on 2026-11-02. The 24-month term ends on 2027-06-15. Registration on 2025-07-05 (day 20) met the day-30 cutoff. Team rule v2 includes the X200 registration extension.&quot;,
+  &quot;active_result&quot;: {
+    &quot;decision&quot;: &quot;within_term&quot;,
+    &quot;deadline&quot;: &quot;2027-06-15&quot;,
+    &quot;term_months&quot;: 24,
+    &quot;source&quot;: &quot;B-17&quot;,
+    &quot;reason&quot;: &quot;registered_in_time&quot;
+  }
+}</pre></details>
+<a href="#top">Back to the start ↑</a></section>
+<section id="C202"><small>C202 &nbsp; / &nbsp; Team rule v2 &nbsp; / &nbsp; 8.34 s &nbsp; / &nbsp; verified</small>
+ <h2>Registration after the cutoff</h2><p><strong>Mina</strong> asked “Does C202 qualify for the extension?”</p><aside>C202 — Filed outside the term on 2026-11-02. The 12-month term ends on 2026-06-15. Registration on 2025-07-20 (day 35) missed the day-30 cutoff. Team rule v2 includes the X200 registration extension.</aside><h3>Recorded plan</h3><p>Retrieve claim C202 details to identify the printer model → Check purchase and registration dates for C202</p><h3>Tool calls and verification</h3>
+<details><summary>get_claim(C202)<span>1.29 s</span></summary><p>Check the printer and filing dates</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 1286,
+    &quot;number&quot;: 1,
+    &quot;action&quot;: &quot;get_claim&quot;,
+    &quot;tool&quot;: &quot;get_claim&quot;,
+    &quot;arguments&quot;: {
+      &quot;claim_id&quot;: &quot;C202&quot;
+    },
+    &quot;purpose&quot;: &quot;Check the printer and filing dates&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 1287,
+    &quot;number&quot;: 1,
+    &quot;result&quot;: {
+      &quot;claim_id&quot;: &quot;C202&quot;,
+      &quot;serial&quot;: &quot;LS-902&quot;,
+      &quot;model&quot;: &quot;X200&quot;,
+      &quot;purchased_on&quot;: &quot;2025-06-15&quot;,
+      &quot;filed_on&quot;: &quot;2026-11-02&quot;,
+      &quot;customer_note&quot;: &quot;Our dealer helped us register. Can you check our warranty?&quot;
+    }
+  }
+]</pre></details>
+<details><summary>get_registration(LS-902)<span>2.33 s</span></summary><p>Check registration timing</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 2333,
+    &quot;number&quot;: 2,
+    &quot;action&quot;: &quot;get_registration&quot;,
+    &quot;tool&quot;: &quot;get_registration&quot;,
+    &quot;arguments&quot;: {
+      &quot;serial&quot;: &quot;LS-902&quot;
+    },
+    &quot;purpose&quot;: &quot;Check registration timing&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 2334,
+    &quot;number&quot;: 2,
+    &quot;result&quot;: {
+      &quot;serial&quot;: &quot;LS-902&quot;,
+      &quot;status&quot;: &quot;registered&quot;,
+      &quot;registered_on&quot;: &quot;2025-07-20&quot;,
+      &quot;days_after_purchase&quot;: 35
+    }
+  }
+]</pre></details>
+<details><summary>read_policy(B-17)<span>3.49 s</span></summary><p>Check whether an extension applies</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 3490,
+    &quot;number&quot;: 3,
+    &quot;action&quot;: &quot;extension_policy&quot;,
+    &quot;tool&quot;: &quot;read_policy&quot;,
+    &quot;arguments&quot;: {
+      &quot;source&quot;: &quot;B-17&quot;
+    },
+    &quot;purpose&quot;: &quot;Check whether an extension applies&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 3491,
+    &quot;number&quot;: 3,
+    &quot;result&quot;: {
+      &quot;id&quot;: &quot;B-17&quot;,
+      &quot;section&quot;: &quot;3&quot;,
+      &quot;title&quot;: &quot;X200 registration extension&quot;,
+      &quot;status&quot;: &quot;approved&quot;,
+      &quot;text&quot;: &quot;X200 printers registered within 30 calendar days of purchase receive 24 calendar months of coverage from purchase. Purchase day is day 0. Day 30 qualifies. Late or absent registration leaves the standard term unchanged. No other models qualify. This bulletin applies to all purchases in this case set.&quot;
+    }
+  }
+]</pre></details>
+<details><summary>read_policy(W-01)<span>4.68 s</span></summary><p>Identify the original warranty term</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 4678,
+    &quot;number&quot;: 4,
+    &quot;action&quot;: &quot;standard_policy&quot;,
+    &quot;tool&quot;: &quot;read_policy&quot;,
+    &quot;arguments&quot;: {
+      &quot;source&quot;: &quot;W-01&quot;
+    },
+    &quot;purpose&quot;: &quot;Identify the original warranty term&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 4679,
+    &quot;number&quot;: 4,
+    &quot;result&quot;: {
+      &quot;id&quot;: &quot;W-01&quot;,
+      &quot;section&quot;: &quot;2&quot;,
+      &quot;title&quot;: &quot;Standard warranty&quot;,
+      &quot;status&quot;: &quot;approved&quot;,
+      &quot;text&quot;: &quot;Both X100 and X200 printers have a standard term of 12 calendar months from purchase. A claim filed on the anniversary is within the term. If the anniversary is missing in that month, use the last day of the month. A longer applicable term replaces the standard term.&quot;
+    }
+  }
+]</pre></details>
+<details><summary>calculate(v1)<span>5.90 s</span></summary><p>Reconstruct the original filing window</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 5898,
+    &quot;number&quot;: 5,
+    &quot;action&quot;: &quot;calculate_standard&quot;,
+    &quot;tool&quot;: &quot;calculate&quot;,
+    &quot;arguments&quot;: {
+      &quot;basis&quot;: &quot;v1&quot;
+    },
+    &quot;purpose&quot;: &quot;Reconstruct the original filing window&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 5899,
+    &quot;number&quot;: 5,
+    &quot;result&quot;: {
+      &quot;decision&quot;: &quot;outside_term&quot;,
+      &quot;deadline&quot;: &quot;2026-06-15&quot;,
+      &quot;term_months&quot;: 12,
+      &quot;source&quot;: &quot;W-01&quot;,
+      &quot;reason&quot;: &quot;standard_term&quot;
+    }
+  }
+]</pre></details>
+<details><summary>calculate(v2)<span>6.85 s</span></summary><p>Apply team rule v2</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 6848,
+    &quot;number&quot;: 6,
+    &quot;action&quot;: &quot;calculate_recommendation&quot;,
+    &quot;tool&quot;: &quot;calculate&quot;,
+    &quot;arguments&quot;: {
+      &quot;basis&quot;: &quot;v2&quot;
+    },
+    &quot;purpose&quot;: &quot;Apply team rule v2&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 6849,
+    &quot;number&quot;: 6,
+    &quot;result&quot;: {
+      &quot;decision&quot;: &quot;outside_term&quot;,
+      &quot;deadline&quot;: &quot;2026-06-15&quot;,
+      &quot;term_months&quot;: 12,
+      &quot;source&quot;: &quot;W-01&quot;,
+      &quot;reason&quot;: &quot;late_registration&quot;
+    }
+  }
+]</pre></details>
+<details><summary>Verification passed<span>8.34 s</span></summary><p>The proposed fields matched the evidence and policy calculation.</p><pre>{
+  &quot;kind&quot;: &quot;verification&quot;,
+  &quot;elapsed_ms&quot;: 8335,
+  &quot;proposal&quot;: {
+    &quot;claim_id&quot;: &quot;C202&quot;,
+    &quot;serial&quot;: &quot;LS-902&quot;,
+    &quot;decision&quot;: &quot;outside_term&quot;,
+    &quot;deadline&quot;: &quot;2026-06-15&quot;,
+    &quot;term_months&quot;: &quot;12&quot;,
+    &quot;source&quot;: &quot;W-01&quot;
+  },
+  &quot;errors&quot;: []
+}</pre></details>
+<details><summary>Automatic check and investigation<span></span></summary><p>The automatic result uses the team rule active at the start of this run.</p><pre>{
+  &quot;claim_id&quot;: &quot;C202&quot;,
+  &quot;serial&quot;: &quot;LS-902&quot;,
+  &quot;standard&quot;: {
+    &quot;decision&quot;: &quot;outside_term&quot;,
+    &quot;deadline&quot;: &quot;2026-06-15&quot;,
+    &quot;term_months&quot;: 12,
+    &quot;source&quot;: &quot;W-01&quot;,
+    &quot;reason&quot;: &quot;standard_term&quot;
+  },
+  &quot;recommendation&quot;: {
+    &quot;decision&quot;: &quot;outside_term&quot;,
+    &quot;deadline&quot;: &quot;2026-06-15&quot;,
+    &quot;term_months&quot;: 12,
+    &quot;source&quot;: &quot;W-01&quot;,
+    &quot;reason&quot;: &quot;late_registration&quot;
+  },
+  &quot;citations&quot;: [
+    &quot;B-17 §3&quot;,
+    &quot;W-01 §2&quot;
+  ],
+  &quot;summary&quot;: &quot;C202 — Filed outside the term on 2026-11-02. The 12-month term ends on 2026-06-15. Registration on 2025-07-20 (day 35) missed the day-30 cutoff. Team rule v2 includes the X200 registration extension.&quot;,
+  &quot;active_result&quot;: {
+    &quot;decision&quot;: &quot;outside_term&quot;,
+    &quot;deadline&quot;: &quot;2026-06-15&quot;,
+    &quot;term_months&quot;: 12,
+    &quot;source&quot;: &quot;W-01&quot;,
+    &quot;reason&quot;: &quot;late_registration&quot;
+  }
+}</pre></details>
+<a href="#top">Back to the start ↑</a></section>
+<section id="C203"><small>C203 &nbsp; / &nbsp; Team rule v2 &nbsp; / &nbsp; 10.67 s &nbsp; / &nbsp; needs review</small>
+ <h2>An unavailable registration service</h2><p><strong>Mina</strong> asked “Can we verify C203’s registration?”</p><aside>C203 — Needs review. Request dated registration evidence or retry the registry. The registry is unavailable. The exact deadline is unknown. Team rule v2 includes the X200 registration extension.</aside><h3>Recorded plan</h3><p>Retrieve the claim details for C203 to verify printer model and filing dates → Check the registration date to confirm it falls within the allowed 30 days → Verify the purchase date to establish the warranty start</p><h3>Tool calls and verification</h3>
+<details><summary>get_claim(C203)<span>1.45 s</span></summary><p>Check the printer and filing dates</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 1447,
+    &quot;number&quot;: 1,
+    &quot;action&quot;: &quot;get_claim&quot;,
+    &quot;tool&quot;: &quot;get_claim&quot;,
+    &quot;arguments&quot;: {
+      &quot;claim_id&quot;: &quot;C203&quot;
+    },
+    &quot;purpose&quot;: &quot;Check the printer and filing dates&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 1448,
+    &quot;number&quot;: 1,
+    &quot;result&quot;: {
+      &quot;claim_id&quot;: &quot;C203&quot;,
+      &quot;serial&quot;: &quot;LS-903&quot;,
+      &quot;model&quot;: &quot;X200&quot;,
+      &quot;purchased_on&quot;: &quot;2025-06-15&quot;,
+      &quot;filed_on&quot;: &quot;2026-11-02&quot;,
+      &quot;customer_note&quot;: &quot;We registered in June. The portal is down. Can you confirm?&quot;
+    }
+  }
+]</pre></details>
+<details><summary>get_registration(LS-903)<span>2.65 s</span></summary><p>Check registration timing</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 2646,
+    &quot;number&quot;: 2,
+    &quot;action&quot;: &quot;get_registration&quot;,
+    &quot;tool&quot;: &quot;get_registration&quot;,
+    &quot;arguments&quot;: {
+      &quot;serial&quot;: &quot;LS-903&quot;
+    },
+    &quot;purpose&quot;: &quot;Check registration timing&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 2647,
+    &quot;number&quot;: 2,
+    &quot;result&quot;: {
+      &quot;serial&quot;: &quot;LS-903&quot;,
+      &quot;status&quot;: &quot;unavailable&quot;,
+      &quot;registered_on&quot;: null,
+      &quot;days_after_purchase&quot;: null
+    }
+  }
+]</pre></details>
+<details><summary>read_policy(S-04)<span>4.00 s</span></summary><p>Check how to handle the registry outage</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 4001,
+    &quot;number&quot;: 3,
+    &quot;action&quot;: &quot;missing_records_policy&quot;,
+    &quot;tool&quot;: &quot;read_policy&quot;,
+    &quot;arguments&quot;: {
+      &quot;source&quot;: &quot;S-04&quot;
+    },
+    &quot;purpose&quot;: &quot;Check how to handle the registry outage&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 4002,
+    &quot;number&quot;: 3,
+    &quot;result&quot;: {
+      &quot;id&quot;: &quot;S-04&quot;,
+      &quot;section&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;Incomplete records&quot;,
+      &quot;status&quot;: &quot;approved&quot;,
+      &quot;text&quot;: &quot;An unavailable registry is different from a confirmed absence of registration. If missing information could change the decision, request evidence and mark the claim for review. Never infer a registration date.&quot;
+    }
+  }
+]</pre></details>
+<details><summary>read_policy(W-01)<span>5.33 s</span></summary><p>Identify the original warranty term</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 5333,
+    &quot;number&quot;: 4,
+    &quot;action&quot;: &quot;standard_policy&quot;,
+    &quot;tool&quot;: &quot;read_policy&quot;,
+    &quot;arguments&quot;: {
+      &quot;source&quot;: &quot;W-01&quot;
+    },
+    &quot;purpose&quot;: &quot;Identify the original warranty term&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 5333,
+    &quot;number&quot;: 4,
+    &quot;result&quot;: {
+      &quot;id&quot;: &quot;W-01&quot;,
+      &quot;section&quot;: &quot;2&quot;,
+      &quot;title&quot;: &quot;Standard warranty&quot;,
+      &quot;status&quot;: &quot;approved&quot;,
+      &quot;text&quot;: &quot;Both X100 and X200 printers have a standard term of 12 calendar months from purchase. A claim filed on the anniversary is within the term. If the anniversary is missing in that month, use the last day of the month. A longer applicable term replaces the standard term.&quot;
+    }
+  }
+]</pre></details>
+<details><summary>read_policy(B-17)<span>6.91 s</span></summary><p>Check whether an extension applies</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 6911,
+    &quot;number&quot;: 5,
+    &quot;action&quot;: &quot;extension_policy&quot;,
+    &quot;tool&quot;: &quot;read_policy&quot;,
+    &quot;arguments&quot;: {
+      &quot;source&quot;: &quot;B-17&quot;
+    },
+    &quot;purpose&quot;: &quot;Check whether an extension applies&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 6913,
+    &quot;number&quot;: 5,
+    &quot;result&quot;: {
+      &quot;id&quot;: &quot;B-17&quot;,
+      &quot;section&quot;: &quot;3&quot;,
+      &quot;title&quot;: &quot;X200 registration extension&quot;,
+      &quot;status&quot;: &quot;approved&quot;,
+      &quot;text&quot;: &quot;X200 printers registered within 30 calendar days of purchase receive 24 calendar months of coverage from purchase. Purchase day is day 0. Day 30 qualifies. Late or absent registration leaves the standard term unchanged. No other models qualify. This bulletin applies to all purchases in this case set.&quot;
+    }
+  }
+]</pre></details>
+<details><summary>calculate(v1)<span>8.37 s</span></summary><p>Reconstruct the original filing window</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 8367,
+    &quot;number&quot;: 6,
+    &quot;action&quot;: &quot;calculate_standard&quot;,
+    &quot;tool&quot;: &quot;calculate&quot;,
+    &quot;arguments&quot;: {
+      &quot;basis&quot;: &quot;v1&quot;
+    },
+    &quot;purpose&quot;: &quot;Reconstruct the original filing window&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 8368,
+    &quot;number&quot;: 6,
+    &quot;result&quot;: {
+      &quot;decision&quot;: &quot;outside_term&quot;,
+      &quot;deadline&quot;: &quot;2026-06-15&quot;,
+      &quot;term_months&quot;: 12,
+      &quot;source&quot;: &quot;W-01&quot;,
+      &quot;reason&quot;: &quot;standard_term&quot;
+    }
+  }
+]</pre></details>
+<details><summary>calculate(v2)<span>9.24 s</span></summary><p>Apply team rule v2</p><pre>[
+  {
+    &quot;kind&quot;: &quot;call&quot;,
+    &quot;elapsed_ms&quot;: 9237,
+    &quot;number&quot;: 7,
+    &quot;action&quot;: &quot;calculate_recommendation&quot;,
+    &quot;tool&quot;: &quot;calculate&quot;,
+    &quot;arguments&quot;: {
+      &quot;basis&quot;: &quot;v2&quot;
+    },
+    &quot;purpose&quot;: &quot;Apply team rule v2&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;observation&quot;,
+    &quot;elapsed_ms&quot;: 9237,
+    &quot;number&quot;: 7,
+    &quot;result&quot;: {
+      &quot;decision&quot;: &quot;needs_review&quot;,
+      &quot;deadline&quot;: null,
+      &quot;term_months&quot;: null,
+      &quot;source&quot;: &quot;S-04&quot;,
+      &quot;reason&quot;: &quot;registry_unavailable&quot;
+    }
+  }
+]</pre></details>
+<details><summary>Verification passed<span>10.67 s</span></summary><p>The proposed fields matched the evidence and policy calculation.</p><pre>{
+  &quot;kind&quot;: &quot;verification&quot;,
+  &quot;elapsed_ms&quot;: 10669,
+  &quot;proposal&quot;: {
+    &quot;claim_id&quot;: &quot;C203&quot;,
+    &quot;serial&quot;: &quot;LS-903&quot;,
+    &quot;decision&quot;: &quot;needs_review&quot;,
+    &quot;deadline&quot;: &quot;unknown&quot;,
+    &quot;term_months&quot;: &quot;unknown&quot;,
+    &quot;source&quot;: &quot;S-04&quot;
+  },
+  &quot;errors&quot;: []
+}</pre></details>
+<details><summary>Automatic check and investigation<span></span></summary><p>The automatic result uses the team rule active at the start of this run.</p><pre>{
+  &quot;claim_id&quot;: &quot;C203&quot;,
+  &quot;serial&quot;: &quot;LS-903&quot;,
+  &quot;standard&quot;: {
+    &quot;decision&quot;: &quot;outside_term&quot;,
+    &quot;deadline&quot;: &quot;2026-06-15&quot;,
+    &quot;term_months&quot;: 12,
+    &quot;source&quot;: &quot;W-01&quot;,
+    &quot;reason&quot;: &quot;standard_term&quot;
+  },
+  &quot;recommendation&quot;: {
+    &quot;decision&quot;: &quot;needs_review&quot;,
+    &quot;deadline&quot;: null,
+    &quot;term_months&quot;: null,
+    &quot;source&quot;: &quot;S-04&quot;,
+    &quot;reason&quot;: &quot;registry_unavailable&quot;
+  },
+  &quot;citations&quot;: [
+    &quot;B-17 §3&quot;,
+    &quot;S-04 §1&quot;,
+    &quot;W-01 §2&quot;
+  ],
+  &quot;summary&quot;: &quot;C203 — Needs review. Request dated registration evidence or retry the registry. The registry is unavailable. The exact deadline is unknown. Team rule v2 includes the X200 registration extension.&quot;,
+  &quot;active_result&quot;: {
+    &quot;decision&quot;: &quot;needs_review&quot;,
+    &quot;deadline&quot;: null,
+    &quot;term_months&quot;: null,
+    &quot;source&quot;: &quot;S-04&quot;,
+    &quot;reason&quot;: &quot;registry_unavailable&quot;
+  }
+}</pre></details>
+<a href="#top">Back to the start ↑</a></section>
+</main></html>

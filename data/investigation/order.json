@@ -1,0 +1,22 @@
+{
+  "claim_id": "C105", "as_of": "2026-08-13",
+  "order": {
+    "id": "PO-4821", "dealer": "Delta Distribution", "purchased_on": "2025-01-12",
+    "lines": [
+      {"line": 1, "model": "X200", "serial": "LS-8031"},
+      {"line": 2, "model": "X200", "serial": "LS-8032"},
+      {"line": 3, "model": "X200", "serial": "LS-805"}
+    ]
+  },
+  "uploads": [
+    {"id": "REG-774", "order": "PO-4821", "submitted_on": "2025-01-13", "rows": [
+      {"row": 1, "serial": "LS-8031", "status": "accepted", "accepted_on": "2025-01-13"},
+      {"row": 2, "serial": "LS-8032", "status": "accepted", "accepted_on": "2025-01-13"},
+      {"row": 3, "serial": "LS-850", "status": "rejected", "reason": "Serial missing from order"}
+    ]}
+  ],
+  "receipt": {
+    "id": "MSG-41", "role": "service", "date": "2025-01-13", "batch": "REG-774",
+    "text": "We received your upload REG-774. Two registrations succeeded. One entry needs attention."
+  }
+}

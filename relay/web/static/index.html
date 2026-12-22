@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay · Warranty review</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/review.css">
+  <link rel="stylesheet" href="/static/investigation.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body class="home">
+  <header class="bar">
+    <div class="brand"><img src="/static/logo.svg" alt="">Relay</div>
+    <span class="company">Larkspur Label Systems</span>
+    <nav>
+      <button id="new" aria-label="New chat" hidden><i data-icon="SquarePen"></i><span>New chat</span></button>
+      <button id="claims" data-action="claims" aria-label="Claims" aria-haspopup="dialog" title="Claims"><i data-icon="FileText"></i><span>Claims</span></button>
+      <button id="history" aria-label="Run history"><i data-icon="History"></i><span>Run history</span></button>
+      <button id="reset-demo" data-action="reset-demo" aria-label="Reset demo" aria-haspopup="dialog" title="Reset demo"><i data-icon="RotateCcw"></i><span>Reset demo</span></button>
+    </nav>
+    <div class="profile"><span>M</span><div>Mina<small>Service lead</small></div></div>
+  </header>
+  <main>
+    <aside id="case" aria-label="Claim details" hidden></aside>
+    <section class="workspace" aria-label="Conversation">
+      <div id="intro">
+        <img src="/static/assets/plates/printer.png" width="780" height="274" alt="">
+        <h1>What would you like to check?</h1>
+      </div>
+      <div id="thread" tabindex="-1" hidden>
+        <div id="messages"></div>
+      </div>
+      <form id="composer">
+        <textarea id="question" aria-label="Ask Relay" placeholder="List open claims, check C101 or ask about policy…" maxlength="1500" rows="2"></textarea>
+        <button type="button" class="rule" data-action="policy"><i data-icon="BookOpen"></i>Team rule v1</button>
+        <button type="submit" id="send" aria-label="Send question" disabled><i data-icon="ArrowUp"></i></button>
+      </form>
+      <section id="suggestions" aria-labelledby="suggested">
+        <h2 class="label" id="suggested">Suggested questions</h2>
+        <button><i data-icon="FileText"></i><span>List my open claims</span><i data-icon="ArrowUpRight"></i></button>
+        <button><i data-icon="ListTree"></i><span>Resolve what you can and show me what needs my attention.</span><i data-icon="ArrowUpRight"></i></button>
+        <button><i data-icon="FileSearch"></i><span>Why was C101 denied? Did we miss an extension?</span><i data-icon="ArrowUpRight"></i></button>
+      </section>
+      <footer>Relay checks warranty dates. Service leads make the final decision.</footer>
+    </section>
+  </main>
+  <section id="review" tabindex="-1" aria-label="Team rule review" hidden></section>
+  <div class="sr-only" role="status" id="status"></div>
+  <div id="notice" role="alert" hidden></div>
+  <dialog aria-labelledby="drawer-title">
+    <header><button aria-label="Close" data-action="close"><i data-icon="X"></i></button>
+      <h2 id="drawer-title"></h2><p id="subtitle"></p></header>
+    <div class="drawer-body"></div>
+    <div class="drawer-footer"></div>
+  </dialog>
+</body>
+</html>

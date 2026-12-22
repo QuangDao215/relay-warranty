@@ -1,0 +1,47 @@
+# Local configuration and workspace tools
+.env
+.env.*
+!.env.example
+.impeccable/
+.DS_Store
+.idea/
+.vscode/
+*.pem
+*.key
+
+# Python, test and build artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local runs and persistent state
+*.log
+*.sqlite*
+*.db
+*.db-*
+runtime/
+node_modules/
+/tmp/
+
+# Local design explorations and preparation notes
+/IMPLEMENTATION-PLAN.md
+/RELAY-MVP.md
+/UX-SPEC.md
+/PRODUCT.md
+/output/*
+!/output/rehearsal/
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/Relay-product-brief.pdf
+!/output/pdf/Relay-architecture.pdf
+!/output/approval-browser/
+/output/approval-browser/*
+!/output/approval-browser/blocked.png
+!/output/approval-browser/boundary.png

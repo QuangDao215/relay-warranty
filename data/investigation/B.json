@@ -1,0 +1,25 @@
+{
+  "reply": {
+    "id": "MSG-42",
+    "role": "dealer",
+    "date": "2026-08-13",
+    "batch": "REG-774",
+    "text": "Row three was copied from another job. It wasn’t your printer. We sent the missing unit separately under REG-816.",
+    "attachment": "REG-816"
+  },
+  "attachments": [
+    {
+      "id": "REG-816",
+      "order": "PO-4821",
+      "submitted_on": "2025-01-14",
+      "rows": [
+        {
+          "row": 1,
+          "serial": "LS-805",
+          "status": "accepted",
+          "accepted_on": "2025-01-14"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+claim_id,split,expected_decision,reason
+C101,replay,within_term,Day 12 registration and claim at 14 months
+C102,replay,within_term,Day 30 qualifies
+C103,replay,within_term,Exact 24 month anniversary qualifies
+C104,replay,outside_term,Day 31 is too late
+C105,replay,outside_term,Confirmed no registration
+C106,replay,outside_term,X100 excluded from extension
+C107,replay,outside_term,One day beyond extended anniversary
+C108,replay,within_term,Exact 12 month anniversary qualifies
+C109,replay,within_term,Standard term applies without registration
+C110,replay,within_term,Inside standard term
+C111,replay,within_term,Extension changes expiry but not eligibility
+C112,replay,within_term,Leap day anniversary clamps to month end
+C201,holdout,within_term,Day 20 registration
+C202,holdout,outside_term,Day 35 registration
+C203,holdout,needs_review,Registration service unavailable and answer depends on registration
